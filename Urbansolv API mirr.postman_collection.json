@@ -1,0 +1,481 @@
+{
+  "info": {
+    "_postman_id": "57033606-e31f-4738-90a4-9c1200bbb7aa",
+    "name": "Urbansolv API mirr",
+    "description": "StartFragment\n\n# Users API\n\nAPI untuk mengelola data pengguna (User).\n\n## Base URL\n\n``` java\nhttp://localhost:3000\n\n ```\n\n## Available Endpoints\n\n### Get All Users\n\n``` http\nGET /users\n\n ```\n\nMengambil seluruh data user yang tersimpan di database.\n\n---\n\n### Get User By ID\n\n``` http\nGET /users/:id\n\n ```\n\nMengambil data user berdasarkan ID.\n\n**Path Variable**\n\n- `id` : ID user\n    \n\n---\n\n### Create User\n\n``` http\nPOST /users\n\n ```\n\nMenambahkan user baru ke database.\n\n**Request Body**\n\n``` json\n{\n  \"nama\": \"Budi Santoso\"\n}\n\n ```\n\n---\n\n### Update User\n\n``` http\nPUT /users/:id\n\n ```\n\nMengubah data user berdasarkan ID.\n\n**Path Variable**\n\n- `id` : ID user\n    \n\n**Request Body**\n\n``` json\n{\n  \"nama\": \"Emmir Fahrezi\"\n}\n\n ```\n\n---\n\n### Delete User\n\n``` http\nDELETE /users/:id\n\n ```\n\nMenghapus data user berdasarkan ID.\n\n**Path Variable**\n\n- `id` : ID user\n    \n\nEndFragment",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56101917",
+    "_collection_link": "https://go.postman.co/collection/56101917-57033606-e31f-4738-90a4-9c1200bbb7aa?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama\": \"Nama saya\"\r\n}\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users"
+              ]
+            },
+            "description": "### Deskripsi\n\nEndpoint ini digunakan untuk mengambil (fetch) semua data pengguna (users) yang tersimpan di dalam database.\n\nAPI ini akan mengembalikan sebuah daftar (array) yang berisi objek dari setiap user beserta atribut detailnya seperti `id`, `nama`, waktu pembuatan (`createdAt`), dan waktu pembaruan (`updatedAt`).\n\n### Parameter\n\n- **Path Variables**: Tidak ada\n    \n- **Query Parameters**: Tidak ada\n    \n- **Headers**: Tidak memerlukan otentikasi (No Auth)\n    \n\n### Request Body\n\nEndpoint ini menggunakan method `GET`, sehingga **TIDAK** membutuhkan Request Body apa pun. Anda bisa membiarkannya kosong.\n\n### Contoh Response Sukses (200 OK)\n\n``` json\n{\n  \"success\": true,\n  \"data\": [\n    {\n      \"id\": 1,\n      \"nama\": \"Emmir\",\n      \"createdAt\": \"2026-06-23T10:00:00.000Z\",\n      \"updatedAt\": \"2026-06-23T10:00:00.000Z\"\n    },\n    {\n      \"id\": 2,\n      \"nama\": \"Budi Santoso\",\n      \"createdAt\": \"2026-06-23T11:00:00.000Z\",\n      \"updatedAt\": \"2026-06-23T11:00:00.000Z\"\n    }\n  ]\n}\n\n ```"
+          },
+          "response": [
+            {
+              "name": "Get All Users",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama\": \"Nama saya\"\r\n}\r\n",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "463"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"1cf-PXr7GKTEAX7kZccKvsQotsYP+Gc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 23 Jun 2026 04:39:10 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"nama\": \"azhar gachir\",\n            \"createdAt\": \"2026-06-23T03:35:53.577Z\",\n            \"updatedAt\": \"2026-06-23T03:35:53.577Z\"\n        },\n        {\n            \"id\": 2,\n            \"nama\": \"azhar mantul\",\n            \"createdAt\": \"2026-06-23T03:35:59.711Z\",\n            \"updatedAt\": \"2026-06-23T03:35:59.711Z\"\n        },\n        {\n            \"id\": 4,\n            \"nama\": \"azhar dewa koding\",\n            \"createdAt\": \"2026-06-23T03:36:16.775Z\",\n            \"updatedAt\": \"2026-06-23T03:36:16.775Z\"\n        },\n        {\n            \"id\": 5,\n            \"nama\": \"Nama saya\",\n            \"createdAt\": \"2026-06-23T04:20:02.980Z\",\n            \"updatedAt\": \"2026-06-23T04:35:28.637Z\"\n        }\n    ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get By Id Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/users/1",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "1"
+              ]
+            },
+            "description": "### Deskripsi\n\nEndpoint ini digunakan untuk mengambil data spesifik dari seorang pengguna (user) berdasarkan ID-nya.\n\n### Parameter\n\n- **Path Variables**:\n    \n    - `id` (integer) - Wajib (Required). ID dari user yang ingin dicari.\n        \n- **Query Parameters**: Tidak ada\n    \n- **Headers**: Tidak memerlukan otentikasi (No Auth)\n    \n\n### Request Body\n\nEndpoint ini menggunakan method `GET`, sehingga **TIDAK** membutuhkan Request Body apa pun. Anda bisa membiarkannya kosong.\n\n### Contoh Response Sukses (200 OK)\n\n``` json\n{\n  \"success\": true,\n  \"data\": {\n    \"id\": 5,\n    \"nama\": \"Emmir\",\n    \"createdAt\": \"2026-06-23T10:00:00.000Z\",\n    \"updatedAt\": \"2026-06-23T10:00:00.000Z\"\n  }\n}\n\n ```\n\n### Contoh Response Gagal (400 Not Found)\n\n```\n{\n  \"success\": false,\n  \"message\": \"User tidak ditemukan\"\n}\n\n ```"
+          },
+          "response": [
+            {
+              "name": "Get By Id Users",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/5",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "users",
+                    "5"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "129"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"81-g1fFBqi+mdQmDqY+aNzp9fljURc\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 23 Jun 2026 04:49:31 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"nama\": \"Nama saya\",\n        \"createdAt\": \"2026-06-23T04:20:02.980Z\",\n        \"updatedAt\": \"2026-06-23T04:35:28.637Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Users",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama\": \"namaku suara hai\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users"
+              ]
+            },
+            "description": "### Deskripsi\n\nEndpoint ini digunakan untuk membuat atau mendaftarkan data pengguna (user) baru ke dalam database.\n\n### Parameter\n\n- **Path Variables**: Tidak ada\n    \n- **Query Parameters**: Tidak ada\n    \n- **Headers**:\n    \n    - `Content-Type: application/json`\n        \n    - Tidak memerlukan otentikasi (**No Auth**)\n        \n\n### Request Body\n\nEndpoint ini membutuhkan request body dengan format JSON.\n\n| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n| nama | string | Ya | Nama pengguna yang akan didaftarkan. Minimal 3 karakter. |\n\n**Contoh Request Body:**\n\n``` json\n{\n  \"nama\": \"Budi Santoso\"\n}\n\n ```\n\n### Contoh Response Sukses (201 Created)\n\n``` json\n{\n  \"success\": true,\n  \"message\": \"User berhasil ditambahkan\",\n  \"data\": {\n    \"id\": 6,\n    \"nama\": \"Budi Santoso\",\n    \"updatedAt\": \"2026-06-23T10:30:00.000Z\",\n    \"createdAt\": \"2026-06-23T10:30:00.000Z\"\n  }\n}\n\n ```\n\n### Contoh Response Gagal (400 Bad Request)\n\n#### Nama Wajib Diisi\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"Nama wajib diisi\"\n}\n\n ```\n\n#### Nama Kurang dari 3 Karakter\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"Nama minimal 3 karakter\"\n}\n\n ```"
+          },
+          "response": [
+            {
+              "name": "Create Users",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama\": \"namaku suara\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "users"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "170"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"aa-/TmDkxuE9FksfofOUZtKXzsof94\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 23 Jun 2026 04:53:31 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"User berhasil ditambahkan\",\n    \"data\": {\n        \"id\": 6,\n        \"nama\": \"namaku suara\",\n        \"updatedAt\": \"2026-06-23T04:53:31.353Z\",\n        \"createdAt\": \"2026-06-23T04:53:31.353Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Users",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nama\": \"ubah nama saya\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:3000/users/5",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "5"
+              ]
+            },
+            "description": "### Deskripsi\n\nEndpoint ini digunakan untuk memperbarui (update) data nama dari seorang pengguna berdasarkan ID-nya.\n\n### Parameter\n\n- **Path Variables**:\n    \n    - `id` (integer) - Wajib (Required). ID dari user yang ingin diupdate datanya.\n        \n- **Query Parameters**: Tidak ada\n    \n- **Headers**:\n    \n    - `Content-Type: application/json`\n        \n    - Tidak memerlukan otentikasi (**No Auth**)\n        \n\n### Request Body\n\nEndpoint ini membutuhkan request body dengan format JSON.\n\n| Field | Type | Required | Description |\n| --- | --- | --- | --- |\n| nama | string | Ya | Nama baru pengguna. Minimal 3 karakter. |\n\n**Contoh Request Body:**\n\n``` json\n{\n  \"nama\": \"Emmir Fahrezi\"\n}\n\n ```\n\n### Contoh Response Sukses (200 OK)\n\n``` json\n{\n  \"success\": true,\n  \"message\": \"User berhasil diupdate\",\n  \"data\": {\n    \"id\": 5,\n    \"nama\": \"Emmir Fahrezi\",\n    \"createdAt\": \"2026-06-23T10:00:00.000Z\",\n    \"updatedAt\": \"2026-06-23T10:45:00.000Z\"\n  }\n}\n\n ```\n\n### Contoh Response Gagal (404 Not Found)\n\n#### User Tidak Ditemukan\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"User tidak ditemukan\"\n}\n\n ```\n\n### Contoh Response Gagal (400 Bad Request)\n\n#### Nama Wajib Diisi\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"Nama wajib diisi\"\n}\n\n ```\n\n#### Nama Kurang dari 3 Karakter\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"Nama minimal 3 karakter\"\n}\n\n ```"
+          },
+          "response": [
+            {
+              "name": "Update Users",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"nama\": \"ubah nama saya\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:3000/users/5",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "users",
+                    "5"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "169"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"a9-ZqWr9iwWmfoCbGhvP2v5H5Ghm2k\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 23 Jun 2026 04:57:48 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"User berhasil diupdate\",\n    \"data\": {\n        \"id\": 5,\n        \"nama\": \"ubah nama saya\",\n        \"createdAt\": \"2026-06-23T04:20:02.980Z\",\n        \"updatedAt\": \"2026-06-23T04:57:48.058Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/users/8",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "3000",
+              "path": [
+                "users",
+                "8"
+              ]
+            },
+            "description": "### Deskripsi\n\nEndpoint ini digunakan untuk menghapus data seorang pengguna secara permanen dari database berdasarkan ID-nya.\n\nStartFragment\n\n### Parameter\n\n- **Path Variables**:\n    \n    - `id` (integer) - Wajib (Required). ID dari user yang ingin dihapus.\n        \n- **Query Parameters**: Tidak ada\n    \n- **Headers**:\n    \n    - Tidak memerlukan otentikasi (**No Auth**)\n        \n\n### Request Body\n\nEndpoint ini menggunakan method `DELETE`, sehingga **TIDAK** membutuhkan Request Body apa pun. Anda dapat membiarkannya kosong.\n\n### Contoh Response Sukses (200 OK)\n\n``` json\n{\n  \"success\": true,\n  \"message\": \"User berhasil dihapus\"\n}\n\n ```\n\n### Contoh Response Gagal (404 Not Found)\n\n#### User Tidak Ditemukan\n\n``` json\n{\n  \"success\": false,\n  \"message\": \"User tidak ditemukan\"\n}\n\n ```"
+          },
+          "response": [
+            {
+              "name": "New Request",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:3000/users/8",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "3000",
+                  "path": [
+                    "users",
+                    "8"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "50"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"32-voUTnFDfGoqg9ada+rmyAPRuL7s\""
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 23 Jun 2026 06:02:16 GMT"
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"User berhasil dihapus\"\n}"
+            }
+          ]
+        }
+      ],
+      "description": "# Users API\n\nManage user resources.\n\n## Base URL\n\n`http://localhost:3000`\n\n## Endpoints\n\n- GET `/users`\n    \n- GET `/users/:id`\n    \n- POST `/users`\n    \n- PUT `/users/:id`\n    \n- DELETE `/users/:id`"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "http://localhost:3000",
+      "value": ""
+    }
+  ]
+}
