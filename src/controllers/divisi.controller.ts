@@ -1,4 +1,5 @@
-const DivisiService = require("../services/divisi.service");
+import { Request, Response } from 'express';
+import DivisiService from '../services/divisi.service';
 
 /**
  * Controller untuk Divisi.
@@ -13,7 +14,7 @@ class DivisiController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async getAll(req, res) {
+  static async getAll(req: Request, res: Response) {
     try {
       const divisis = await DivisiService.getAll();
       return res.status(200).json({
@@ -37,9 +38,9 @@ class DivisiController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async getById(req, res) {
+  static async getById(req: Request, res: Response) {
     try {
-      const divisi = await DivisiService.getById(req.params.id);
+      const divisi = await DivisiService.getById(req.params.id as string);
       return res.status(200).json({
         success: true,
         data: divisi,
@@ -61,7 +62,7 @@ class DivisiController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async create(req, res) {
+  static async create(req: Request, res: Response) {
     try {
       const { nama_divisi } = req.body;
       const divisi = await DivisiService.create({ nama_divisi });
@@ -88,12 +89,12 @@ class DivisiController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async update(req, res) {
+  static async update(req: Request, res: Response) {
     try {
       const { nama_divisi } = req.body;
       const { id } = req.params;
 
-      const divisi = await DivisiService.update(id, { nama_divisi });
+      const divisi = await DivisiService.update(id as string, { nama_divisi });
 
       return res.status(200).json({
         success: true,
@@ -118,10 +119,10 @@ class DivisiController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async delete(req, res) {
+  static async delete(req: Request, res: Response) {
     try {
       const { id } = req.params;
-      await DivisiService.delete(id);
+      await DivisiService.delete(id as string);
       return res.status(200).json({
         success: true,
         message: "Divisi berhasil dihapus",
@@ -136,4 +137,4 @@ class DivisiController {
   }
 }
 
-module.exports = DivisiController;
+export default DivisiController;

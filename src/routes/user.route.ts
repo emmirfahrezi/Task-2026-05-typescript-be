@@ -1,8 +1,8 @@
-const express = require("express");
+import express from 'express';
 const router = express.Router();
 
-const UserController = require("../controllers/user.controller");
-const { validateUser } = require("../middleware/user.middleware");
+import UserController from '../controllers/user.controller';
+import { validateUser } from "../middleware/user.middleware";
 
 /**
  * Route untuk mendapatkan semua data user.
@@ -42,4 +42,4 @@ router.put("/:id", validateUser, UserController.update);
  */
 router.delete("/:id", UserController.delete);
 
-module.exports = router;
+export default router;

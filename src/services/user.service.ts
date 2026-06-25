@@ -1,4 +1,10 @@
-const UserRepository = require("../repositories/user.repository");
+import UserRepository from '../repositories/user.repository';
+
+export interface UserData {
+  nama: string;
+  divisi_id: number;
+}
+
 
 /**
  * Service untuk User.
@@ -19,7 +25,7 @@ class UserService {
    * @returns {Promise<Object>}
    * @throws {Error} Jika user tidak ditemukan
    */
-  static async getById(id) {
+  static async getById(id: string | number) {
     const user = await UserRepository.findById(id);
     if (!user) {
       throw new Error("User tidak ditemukan");
@@ -32,7 +38,7 @@ class UserService {
    * @param {Object} data - Data user baru
    * @returns {Promise<Object>}
    */
-  static async create(data) {
+  static async create(data: UserData) {
     return await UserRepository.create(data);
   }
 
@@ -43,7 +49,7 @@ class UserService {
    * @returns {Promise<Object>}
    * @throws {Error} Jika user tidak ditemukan
    */
-  static async update(id, data) {
+  static async update(id: string | number, data: Partial<UserData>) {
     const user = await UserRepository.update(id, data);
     if (!user) {
       throw new Error("User tidak ditemukan");
@@ -57,7 +63,7 @@ class UserService {
    * @returns {Promise<Object>}
    * @throws {Error} Jika user tidak ditemukan
    */
-  static async delete(id) {
+  static async delete(id: string | number) {
     const user = await UserRepository.delete(id);
     if (!user) {
       throw new Error("User tidak ditemukan");
@@ -66,4 +72,4 @@ class UserService {
   }
 }
 
-module.exports = UserService;
+export default UserService;

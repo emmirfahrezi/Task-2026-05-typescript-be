@@ -1,4 +1,6 @@
-const validateDivisi = (req, res, next) => {
+import { Request, Response, NextFunction } from 'express';
+
+export const validateDivisi = (req: Request, res: Response, next: NextFunction) => {
   const { nama_divisi } = req.body || {};
 
   if (!nama_divisi) {
@@ -18,6 +20,3 @@ const validateDivisi = (req, res, next) => {
   next();
 };
 
-module.exports = {
-  validateDivisi,
-};

@@ -1,8 +1,8 @@
 'use strict';
+import { QueryInterface, DataTypes } from 'sequelize';
 
-/** @type {import('sequelize-cli').Migration} */
 module.exports = {
-  async up (queryInterface, Sequelize) {
+  async up (queryInterface: QueryInterface, Sequelize: typeof DataTypes) {
     await queryInterface.addColumn('Users', 'divisi_id', {
       type: Sequelize.INTEGER,
       allowNull: false,
@@ -15,7 +15,8 @@ module.exports = {
     });
   },
 
-  async down (queryInterface, Sequelize) {
+  async down (queryInterface: QueryInterface, Sequelize: typeof DataTypes) {
     await queryInterface.removeColumn('Users', 'divisi_id');
   }
 };
+

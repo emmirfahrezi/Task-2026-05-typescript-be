@@ -1,4 +1,9 @@
-const DivisiRepository = require("../repositories/divisi.repository");
+import DivisiRepository from '../repositories/divisi.repository';
+
+export interface DivisiData {
+  nama_divisi: string;
+}
+
 
 /**
  * Service untuk Divisi.
@@ -19,7 +24,7 @@ class DivisiService {
    * @returns {Promise<Object>}
    * @throws {Error} Jika divisi tidak ditemukan
    */
-  static async getById(id) {
+  static async getById(id: string | number) {
     const divisi = await DivisiRepository.findById(id);
     if (!divisi) {
       throw new Error("Divisi tidak ditemukan");
@@ -32,7 +37,7 @@ class DivisiService {
    * @param {Object} data - Data divisi baru
    * @returns {Promise<Object>}
    */
-  static async create(data) {
+  static async create(data: DivisiData) {
     return await DivisiRepository.create(data);
   }
 
@@ -43,7 +48,7 @@ class DivisiService {
    * @returns {Promise<Object>}
    * @throws {Error} Jika divisi tidak ditemukan
    */
-  static async update(id, data) {
+  static async update(id: string | number, data: Partial<DivisiData>) {
     const divisi = await DivisiRepository.update(id, data);
     if (!divisi) {
       throw new Error("Divisi tidak ditemukan");
@@ -57,7 +62,7 @@ class DivisiService {
    * @returns {Promise<Object>}
    * @throws {Error} Jika divisi tidak ditemukan
    */
-  static async delete(id) {
+  static async delete(id: string | number) {
     const divisi = await DivisiRepository.delete(id);
     if (!divisi) {
       throw new Error("Divisi tidak ditemukan");
@@ -66,4 +71,4 @@ class DivisiService {
   }
 }
 
-module.exports = DivisiService;
+export default DivisiService;

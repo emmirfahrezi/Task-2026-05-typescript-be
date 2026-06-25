@@ -1,4 +1,6 @@
-const validateUser = (req, res, next) => {
+import { Request, Response, NextFunction } from 'express';
+
+export const validateUser = (req: Request, res: Response, next: NextFunction) => {
   const { nama } = req.body || {};
 
   if (!nama) {
@@ -26,6 +28,3 @@ const validateUser = (req, res, next) => {
   next();
 };
 
-module.exports = {
-  validateUser,
-};

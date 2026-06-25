@@ -2,7 +2,7 @@
   "development": {
     "username": "postgres",
     "password": "mirrrpostgre",
-    "database": "urbansolve-express",
+    "database": "urbansolve-typescript",
     "host": "127.0.0.1",
     "dialect": "postgres"
   },

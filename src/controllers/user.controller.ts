@@ -1,4 +1,5 @@
-const UserService = require("../services/user.service");
+import { Request, Response } from 'express';
+import UserService from '../services/user.service';
 
 /**
  * Controller untuk user.
@@ -14,7 +15,7 @@ class UserController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async getAll(req, res) {
+  static async getAll(req: Request, res: Response) {
     try {
       const users = await UserService.getAll();
       return res.status(200).json({
@@ -38,9 +39,9 @@ class UserController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async getById(req, res) {
+  static async getById(req: Request, res: Response) {
     try {
-      const user = await UserService.getById(req.params.id);
+      const user = await UserService.getById(req.params.id as string);
       return res.status(200).json({
         success: true,
         data: user,
@@ -62,7 +63,7 @@ class UserController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async create(req, res) {
+  static async create(req: Request, res: Response) {
     try {
       const { nama, divisi_id } = req.body;
 
@@ -91,12 +92,12 @@ class UserController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async update(req, res) {
+  static async update(req: Request, res: Response) {
     try {
       const { nama, divisi_id } = req.body;
       const { id } = req.params;
 
-      const user = await UserService.update(id, { nama, divisi_id });
+      const user = await UserService.update(id as string, { nama, divisi_id });
 
       return res.status(200).json({
         success: true,
@@ -121,10 +122,10 @@ class UserController {
    * @param {import('express').Response} res - Objek Response Express
    * @returns {Promise<void>}
    */
-  static async delete(req, res) {
+  static async delete(req: Request, res: Response) {
     try {
       const { id } = req.params;
-      await UserService.delete(id);
+      await UserService.delete(id as string);
       return res.status(200).json({
         success: true,
         message: "User berhasil dihapus",
@@ -139,4 +140,4 @@ class UserController {
   }
 }
 
-module.exports = UserController;
+export default UserController;

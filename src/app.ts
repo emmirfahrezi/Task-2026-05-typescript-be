@@ -1,23 +1,23 @@
-const express = require("express");
+import express, { Request, Response } from 'express';
 const app = express();
 
-const userRoutes = require("./routes/user.route");
-const divisiRoutes = require("./routes/divisi.route");
+import userRoutes from './routes/user.route';
+import divisiRoutes from './routes/divisi.route';
 
 // 1. Import Swagger JSDoc (swagger-ui-express sudah tidak dipakai karena kita pakai Stoplight)
-const swaggerSpec = require("./config/swagger");
+import swaggerSpec from './config/swagger';
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // 2. Setup Route untuk menghasilkan JSON spec OpenAPI
-app.get("/api-docs.json", (req, res) => {
+app.get("/api-docs.json", (req: Request, res: Response) => {
   res.setHeader("Content-Type", "application/json");
   res.send(swaggerSpec);
 });
 
 // 3. Setup Route untuk UI Stoplight Elements
-app.get("/api-docs", (req, res) => {
+app.get("/api-docs", (req: Request, res: Response) => {
   res.send(`
     <!doctype html>
     <html lang="en">

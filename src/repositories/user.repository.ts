@@ -1,4 +1,7 @@
-const { User, Divisi } = require("../db/models");
+import db from "../db/models";
+import { UserData } from "../services/user.service";
+
+const { User, Divisi } = db;
 
 class UserRepository {
   static async findAll() {
@@ -7,25 +10,25 @@ class UserRepository {
     });
   }
 
-  static async findById(id) {
+  static async findById(id: string | number) {
     return await User.findByPk(id, {
       include: [{ model: Divisi, as: 'divisi' }]
     });
   }
 
-  static async create(data) {
+  static async create(data: UserData) {
     const user = await User.create(data);
     return await this.findById(user.id);
   }
 
-  static async update(id, data) {
+  static async update(id: string | number, data: Partial<UserData>) {
     const user = await User.findByPk(id);
     if (!user) return null;
     await user.update(data);
     return await this.findById(id);
   }
 
-  static async delete(id) {
+  static async delete(id: string | number) {
     const user = await User.findByPk(id);
     if (!user) return null;
     await user.destroy();
@@ -33,4 +36,4 @@ class UserRepository {
   }
 }
 
-module.exports = UserRepository;
+export default UserRepository;
