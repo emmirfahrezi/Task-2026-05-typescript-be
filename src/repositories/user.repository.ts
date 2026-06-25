@@ -18,7 +18,10 @@ class UserRepository {
 
   static async create(data: UserData) {
     const user = await User.create(data);
-    return await this.findById(user.id);
+    return await User.findOne({
+      where: { id: user.id || user.getDataValue('id') },
+      include: [{ model: Divisi, as: 'divisi' }]
+    });
   }
 
   static async update(id: string | number, data: Partial<UserData>) {
